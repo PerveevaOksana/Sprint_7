@@ -1,0 +1,3 @@
+venv/
+allure-results/
+.pytest_cache/
