@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"0a99ccdb852c43fcec87c935074459d0","name":"test_courier","statistic":{"failed":0,"broken":0,"skipped":0,"passed":17,"unknown":0,"total":17}},{"uid":"f1d8038c8ec70ca3553346689316c1f1","name":"test_orders","statistic":{"failed":0,"broken":0,"skipped":0,"passed":12,"unknown":0,"total":12}}]}
