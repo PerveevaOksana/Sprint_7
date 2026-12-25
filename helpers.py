@@ -1,40 +1,43 @@
-import requests
 import random
 import string
 
+import requests
+import allure
 
-# метод регистрации нового курьера возвращает список из логина и пароля
-# если регистрация не удалась, возвращает пустой список
-def register_new_courier_and_return_login_password():
-    # метод генерирует строку, состоящую только из букв нижнего регистра, в качестве параметра передаём длину строки
-    def generate_random_string(length):
-        letters = string.ascii_lowercase
-        random_string = ''.join(random.choice(letters) for i in range(length))
-        return random_string
+from urls import COURIER_ENDPOINT
 
-    # создаём список, чтобы метод мог его вернуть
-    login_pass = []
 
-    # генерируем логин, пароль и имя курьера
-    login = generate_random_string(10)
-    password = generate_random_string(10)
-    first_name = generate_random_string(10)
+def generate_random_string(length=10):
+    letters = string.ascii_lowercase
+    return "".join(random.choice(letters) for _ in range(length))
 
-    # собираем тело запроса
+
+def make_order_payload(color):
     payload = {
-        "login": login,
-        "password": password,
-        "firstName": first_name
+        "firstName": "Naruto",
+        "lastName": "Uchiha",
+        "address": "Konoha, 142 apt.",
+        "metroStation": "4",
+        "phone": "+7 800 355 35 35",
+        "rentTime": 5,
+        "deliveryDate": "2026-12-30",
+        "comment": "Saske, come back to Konoha",
     }
+    payload["color"] = color
+    return payload
 
-    # отправляем запрос на регистрацию курьера и сохраняем ответ в переменную response
-    response = requests.post('https://qa-scooter.education-services.ru/api/v1/courier', data=payload)
 
-    # если регистрация прошла успешно (код ответа 201), добавляем в список логин и пароль курьера
+@allure.step("Регистрация нового курьера")
+def register_new_courier_and_return_login_password():
+    login_pass = [
+        generate_random_string(10),
+        generate_random_string(10),
+        generate_random_string(10),
+    ]
+    response = requests.post(COURIER_ENDPOINT, data={
+        "login": login_pass[0],
+        "password": login_pass[1],
+        "firstName": login_pass[2],
+    })
     if response.status_code == 201:
-        login_pass.append(login)
-        login_pass.append(password)
-        login_pass.append(first_name)
-
-    # возвращаем список
-    return login_pass
+        return login_pass

@@ -1,0 +1,5 @@
+BASE_URL = "https://qa-scooter.education-services.ru/api/v1"
+COURIER_ENDPOINT = f"{BASE_URL}/courier"
+COURIER_LOGIN_ENDPOINT = f"{BASE_URL}/courier/login"
+ORDERS_ENDPOINT = f"{BASE_URL}/orders"
+NONEXISTENT_ENDPOINT = f"{BASE_URL}/nonexistent_endpoint"
